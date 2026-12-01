@@ -1,5 +1,4 @@
 <?php
-// Ścieżka do katalogu, którego zawartość chcemy wyświetlić
 $katalogDocelowy = "dokumenty";
 ?>
 <!DOCTYPE html>
@@ -22,9 +21,7 @@ $katalogDocelowy = "dokumenty";
         <h2>ZAWARTOŚĆ KATALOGU</h2>
 
         <?php
-        // Sprawdzenie, czy katalog istnieje (wymaganie z zadania: file_exists)
         if (file_exists($katalogDocelowy) && is_dir($katalogDocelowy)) {
-            // Pobranie zawartości katalogu za pomocą scandir()
             $elementy = scandir($katalogDocelowy);
             ?>
             <table>
@@ -47,19 +44,15 @@ $katalogDocelowy = "dokumenty";
                         $typ = "-";
                         $rozmiar = "-";
 
-                        // Sprawdzenie, czy to plik
                         if (is_file($sciezkaElementu)) {
                             $typ = "PLIK";
-                            // Pobranie wielkości pliku w bajtach za pomocą filesize()
                             $rozmiar = filesize($sciezkaElementu) . " B";
                         } 
-                        // Sprawdzenie, czy to katalog
                         elseif (is_dir($sciezkaElementu)) {
                             $typ = "KATALOG";
                             $rozmiar = "-";
                         }
 
-                        // Wyświetlenie wiersza tabeli
                         echo "<tr>";
                         echo "<td>" . htmlspecialchars($element) . "</td>";
                         echo "<td>" . $typ . "</td>";
